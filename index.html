@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;800;900&display=swap" rel="stylesheet">
+
+</head>
+<body>
+    <h1>Rock Paper Scissors</h1>
+    <div class="flex">
+    <button onclick="playgame('Rock')"class="gg">Rock</button>
+    <button onclick="playgame('Paper')"class="gg">Paper</button>
+    <button onclick="playgame('Scissors')"class="gg">Scissors</button>
+    </div>
+
+
+
+    <script>
+        function playgame(playermove){
+          const randomnumber = Math.random();
+          let computermove = ''
+
+          
+          if (randomnumber < 1/3){
+            computermove = 'Rock';
+          }
+          else if (randomnumber > 1/3 && randomnumber < 2/3){
+            computermove = 'Paper';
+          }
+          else {
+            computermove = 'Scissors';
+          }
+
+
+          let result = ''
+
+          if(playermove === computermove){
+            result = 'Tie'
+          }
+          else if (playermove === 'Paper' && computermove === 'Rock'|| playermove === 'Scissors' && computermove === 'Paper' || playermove === 'Rock' && computermove === 'Scissors' ){
+            result = 'You Win'
+          }
+          else{
+            result = 'You Lose'
+          }
+
+          alert(`You played ${playermove}.Computer played ${computermove}.${result}`);
+
+        }
+
+          
+
+            
+        
+    </script>
+
+    
+</body>
+</html>
